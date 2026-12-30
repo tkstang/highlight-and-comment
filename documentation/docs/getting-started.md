@@ -10,6 +10,20 @@ See [what was tried](index.md#what-was-tried) before you install it.
 
 ## Install on a Mac
 
+### From the Obsidian plugin directory
+
+1. In Obsidian, open the vault you want to use, then
+   **Settings → Community plugins**.
+2. Restricted mode must be off. If you see **Exit Restricted mode**, click it.
+3. Choose **Browse** and search for
+   [Highlight and Comment](https://community.obsidian.md/plugins/highlight-and-comment).
+4. Choose **Install**, then **Enable**.
+
+To update, open **Settings → Community plugins** and choose **Check for updates**.
+If an update is available for **Highlight and Comment**, click **Update**.
+
+### Install by hand
+
 1. Open the [latest release](https://github.com/tkstang/highlight-and-comment/releases/latest)
    on GitHub. Under **Assets**, download `main.js`, `manifest.json` and
    `styles.css`.

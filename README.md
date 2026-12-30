@@ -16,14 +16,15 @@ in. HTML pages open without running their scripts.
 
 You need desktop Obsidian 1.15.1 or newer.
 
-1. Download `main.js`, `manifest.json` and `styles.css` from the
-   [latest release](https://github.com/tkstang/highlight-and-comment/releases/latest).
-2. In your vault, create the folder
-   `.obsidian/plugins/highlight-and-comment/` and move the three files into it.
-3. Turn on **Highlight and Comment** under **Settings → Community plugins**.
+In Obsidian, open **Settings → Community plugins**. Restricted mode must
+be off. If you see **Exit Restricted mode**, click it.
 
-[Getting started](documentation/docs/getting-started.md) shows how to find
-the folder. To build the plugin yourself, see
+Choose **Browse** and search for
+[Highlight and Comment](https://community.obsidian.md/plugins/highlight-and-comment).
+Choose **Install**, then **Enable**.
+
+To install by hand, see [Getting started](documentation/docs/getting-started.md#install-by-hand).
+To build the plugin yourself, see
 [Contributing](documentation/docs/contributing.md).
 
 ## Your first comment
