@@ -1,9 +1,9 @@
 {
   "version": 1,
   "documentation": {
-    "root": "documentation",
+    "root": "docs",
     "tooling": "fumadocs",
     "navOwner": "nav-sync",
-    "index": "documentation/index.md"
+    "index": "docs/index.md"
   }
 }

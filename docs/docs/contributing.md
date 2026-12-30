@@ -78,10 +78,10 @@ Keep the identifiers and stored names listed in the root `AGENTS.md` stable.
 ## Edit these pages
 
 The site has its own dependencies. Run these commands from the repository
-root. For a local preview, run `pnpm dev` inside `documentation/`.
+root. For a local preview, run `pnpm dev` inside `docs/`.
 
 ```bash
-cd documentation
+cd docs
 pnpm install --frozen-lockfile
 pnpm docs:format:check
 pnpm exec oat docs nav sync --target-dir .
@@ -89,8 +89,8 @@ pnpm docs:check
 pnpm build
 ```
 
-Edit Markdown in `documentation/docs/`. Give each page a title, a
+Edit Markdown in `docs/docs/`. Give each page a title, a
 description and one main heading. Add its relative `.md` link under
-**Contents** in `docs/index.md`. The navigation command updates
-`docs/meta.json`. The build checks navigation, regenerates
-`documentation/index.md` and writes the static site to `documentation/out/`.
+**Contents** in `docs/docs/index.md`. The navigation command updates
+`docs/docs/meta.json`. The build checks navigation, regenerates
+`docs/index.md` and writes the static site to `docs/out/`.

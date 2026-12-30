@@ -34,19 +34,19 @@ jobs:
     timeout-minutes: 10
     defaults:
       run:
-        working-directory: documentation
+        working-directory: docs
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           persist-credentials: false
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
-          package_json_file: documentation/package.json
+          package_json_file: docs/package.json
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version-file: .nvmrc
           cache: pnpm
-          cache-dependency-path: documentation/pnpm-lock.yaml
+          cache-dependency-path: docs/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm docs:format:check
       - run: pnpm docs:check

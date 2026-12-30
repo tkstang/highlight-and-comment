@@ -10,7 +10,7 @@ the answer in T3.
 You can save comments in `Comment Threads/` in your vault without signing
 in. HTML pages open without running their scripts.
 
-![Beside the highlighted sentence about the lemonade stand, Nora asks if the apple tree will give enough shade at two.](documentation/docs/images/comment-beside-text.png)
+![Beside the highlighted sentence about the lemonade stand, Nora asks if the apple tree will give enough shade at two.](docs/docs/images/comment-beside-text.png)
 
 ## Install
 
@@ -23,9 +23,9 @@ Choose **Browse** and search for
 [Highlight and Comment](https://community.obsidian.md/plugins/highlight-and-comment).
 Choose **Install**, then **Enable**.
 
-To install by hand, see [Getting started](documentation/docs/getting-started.md#install-by-hand).
+To install by hand, see [Getting started](docs/docs/getting-started.md#install-by-hand).
 To build the plugin yourself, see
-[Contributing](documentation/docs/contributing.md).
+[Contributing](docs/docs/contributing.md).
 
 ## Your first comment
 
@@ -70,14 +70,14 @@ Codex 0.180.0 was tried with an earlier build.
 Windows and Linux are untested. The plugin disables Claude and Codex on
 Windows. It doesn't load on phones or tablets.
 
-[Start](documentation/docs/index.md) ·
-[Getting started](documentation/docs/getting-started.md) ·
-[Comments and highlights](documentation/docs/comments-and-highlights.md) ·
-[HTML pages](documentation/docs/html-pages.md) ·
-[Ask Claude or Codex](documentation/docs/ask-claude-or-codex.md) ·
-[T3 threads](documentation/docs/t3-threads.md) ·
-[Your files and privacy](documentation/docs/your-files-and-privacy.md) ·
-[Contributing](documentation/docs/contributing.md)
+[Start](docs/docs/index.md) ·
+[Getting started](docs/docs/getting-started.md) ·
+[Comments and highlights](docs/docs/comments-and-highlights.md) ·
+[HTML pages](docs/docs/html-pages.md) ·
+[Ask Claude or Codex](docs/docs/ask-claude-or-codex.md) ·
+[T3 threads](docs/docs/t3-threads.md) ·
+[Your files and privacy](docs/docs/your-files-and-privacy.md) ·
+[Contributing](docs/docs/contributing.md)
 
 Inspired by [Annotate](https://github.com/junuxyz/Annotate),
 [Highnote](https://github.com/jinchengrui/obsidian-highnote) and
