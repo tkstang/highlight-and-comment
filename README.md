@@ -42,6 +42,31 @@ up in your other notes and suggest a change.
 
 ![Nora asks Claude to check the guest list. It suggests 48 slices of cake instead of 40, and she clicks Make this change.](docs/docs/images/ask-claude.gif)
 
+## Documentation
+
+**Use the plugin**
+
+- [Getting started](docs/docs/getting-started.md): install it, leave a first
+  comment and set your name.
+- [Comments and highlights](docs/docs/comments-and-highlights.md): reply,
+  suggest edits and find a passage again.
+- [HTML pages](docs/docs/html-pages.md): comment on a saved page, down to a
+  single chart.
+
+**Ask an agent**
+
+- [Ask Claude or Codex](docs/docs/ask-claude-or-codex.md): get an answer under
+  your comment, and accept or undo a suggested change.
+- [T3 threads](docs/docs/t3-threads.md): send one comment or several to a
+  thread in T3 Code.
+
+**Good to know**
+
+- [Your files and privacy](docs/docs/your-files-and-privacy.md): what stays in
+  your vault and what each service gets.
+- [Contributing](docs/docs/contributing.md): build and test the plugin, or edit
+  these pages.
+
 ## What leaves your Mac
 
 The plugin installs nothing. Sending a comment is optional.
@@ -79,15 +104,6 @@ accepted.
 
 Windows and Linux are untested. The plugin disables Claude and Codex on
 Windows. It doesn't load on phones or tablets.
-
-[Start](docs/docs/index.md) ·
-[Getting started](docs/docs/getting-started.md) ·
-[Comments and highlights](docs/docs/comments-and-highlights.md) ·
-[HTML pages](docs/docs/html-pages.md) ·
-[Ask Claude or Codex](docs/docs/ask-claude-or-codex.md) ·
-[T3 threads](docs/docs/t3-threads.md) ·
-[Your files and privacy](docs/docs/your-files-and-privacy.md) ·
-[Contributing](docs/docs/contributing.md)
 
 Inspired by [Annotate](https://github.com/junuxyz/Annotate),
 [Highnote](https://github.com/jinchengrui/obsidian-highnote) and
