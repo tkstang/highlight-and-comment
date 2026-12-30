@@ -18,7 +18,7 @@
     "es2024": true,
     "node": true
   },
-  "ignorePatterns": ["dist", "node_modules", "documentation"],
+  "ignorePatterns": ["dist", "node_modules", "docs"],
   "overrides": [
     {
       "files": ["**/*.test.ts"],

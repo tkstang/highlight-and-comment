@@ -17,8 +17,8 @@
     "node_modules",
     "pnpm-lock.yaml",
     "**/AGENTS.md",
-    "documentation/*",
-    "!documentation/docs",
-    "documentation/docs/**/meta.json"
+    "docs/*",
+    "!docs/docs",
+    "docs/docs/**/meta.json"
   ]
 }
