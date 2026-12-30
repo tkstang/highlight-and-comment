@@ -1,0 +1,42 @@
+{
+  "name": "highlight-and-comment",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Comment on notes and HTML pages, highlight text and suggest edits. Keep comments in your vault, or send them to Claude, Codex or a T3 Code thread.",
+  "license": "MIT",
+  "type": "module",
+  "imports": {
+    "#agents/*": "./src/agents/*",
+    "#core/*": "./src/core/*",
+    "#t3/*": "./src/t3/*"
+  },
+  "scripts": {
+    "build": "node build.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint",
+    "format": "oxfmt --write .",
+    "test": "vitest run",
+    "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm build",
+    "format:check": "oxfmt --check ."
+  },
+  "dependencies": {
+    "@lezer/markdown": "1.8.3",
+    "entities": "8.1.0"
+  },
+  "devDependencies": {
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.43.13",
+    "@types/node": "^24.13.2",
+    "esbuild": "0.28.2",
+    "obsidian": "1.14.4",
+    "oxfmt": "0.67.0",
+    "oxlint": "^1.70.0",
+    "typescript": "npm:typescript@^7.0.2",
+    "vitest": "^4.1.9"
+  },
+  "engines": {
+    "node": ">=24",
+    "pnpm": ">=12 <13"
+  },
+  "packageManager": "pnpm@12.18.0"
+}

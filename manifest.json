@@ -1,0 +1,9 @@
+{
+  "id": "highlight-and-comment",
+  "name": "Highlight and Comment",
+  "version": "0.1.0",
+  "minAppVersion": "1.15.1",
+  "description": "Comment on notes and HTML pages, highlight text and suggest edits. Keep comments in your vault, or send them to Claude, Codex or a T3 Code thread.",
+  "author": "Thomas Stang",
+  "isDesktopOnly": true
+}

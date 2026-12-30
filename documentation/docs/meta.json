@@ -1,0 +1,13 @@
+{
+  "title": "Start",
+  "pages": [
+    "index",
+    "getting-started",
+    "comments-and-highlights",
+    "html-pages",
+    "ask-claude-or-codex",
+    "t3-threads",
+    "your-files-and-privacy",
+    "contributing"
+  ]
+}

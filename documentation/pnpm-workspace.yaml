@@ -1,0 +1,8 @@
+packages: []
+minimumReleaseAge: 1440
+allowBuilds:
+  esbuild: true
+
+# Fumadocs needs this version to render bold and italic text.
+overrides:
+  mdast-util-to-markdown: 2.1.2
