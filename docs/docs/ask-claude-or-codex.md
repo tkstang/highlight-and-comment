@@ -57,6 +57,8 @@ Read the old and new text under the answer. To accept one proposal, choose
 **Make this change**. If you want all of them, use the button above them,
 such as **Make all 3 changes**. To accept just a few, choose them one by one.
 
+![Nora asks Codex what is for dinner. It suggests adding four dishes to the plan, and she clicks Make this change.](images/ask-codex.gif)
+
 The plugin checks the note again when it applies a change. The old text
 must appear exactly once. If you have two editors open and they disagree,
 check both copies before trying again.

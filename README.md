@@ -12,6 +12,10 @@ in. HTML pages open without running their scripts.
 
 ![Beside the highlighted sentence about the lemonade stand, Nora asks if the apple tree will give enough shade at two.](docs/docs/images/comment-beside-text.png)
 
+Watch Nora plan a wedding in Obsidian (88 seconds, silent).
+
+FILM_URL
+
 ## Install
 
 You need desktop Obsidian 1.15.1 or newer.
@@ -32,6 +36,11 @@ To build the plugin yourself, see
 Select a sentence and choose **Comment**. Type a question, check that the box
 says **Only kept here** and press Enter. Click the speech bubble on the left
 to find it again.
+
+With Claude Code set up, type `@claude` in a comment to ask about another
+note in your vault.
+
+![Nora asks Claude to check the guest list. It suggests 48 slices of cake instead of 40, and she clicks Make this change.](docs/docs/images/ask-claude.gif)
 
 ## What leaves your Mac
 
@@ -65,7 +74,8 @@ The plugin installs nothing. Sending a comment is optional.
 
 The plugin was tried on a Mac in a test vault with Obsidian 1.15.1, Claude
 Code 2.1.355 and a thread in T3 Code 0.1.19 (Nightly) on the same Mac.
-Codex 0.180.0 was tried with an earlier build.
+On December 30, 2026, Codex 0.180.0 replied with a suggested edit that we
+accepted.
 
 Windows and Linux are untested. The plugin disables Claude and Codex on
 Windows. It doesn't load on phones or tablets.
