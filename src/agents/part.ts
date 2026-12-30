@@ -51,11 +51,17 @@ export class Agents {
 
   constructor({ app, manifest }: Plugin) {
     const key = `${manifest.id}-agents`;
-    const saved = app.loadLocalStorage(key);
+    const stored: unknown = app.loadLocalStorage(key);
+    const saved = stored && typeof stored === 'object' ? stored : {};
+    const permission = 'changes' in saved ? saved.changes : undefined;
     const local = {
-      changes: CHOICES.find((one) => one === saved?.changes) ?? 'ask',
-      claude: typeof saved?.claude === 'string' ? saved.claude : '',
-      codex: typeof saved?.codex === 'string' ? saved.codex : '',
+      changes: CHOICES.find((one) => one === permission) ?? 'ask',
+      claude:
+        'claude' in saved && typeof saved.claude === 'string'
+          ? saved.claude
+          : '',
+      codex:
+        'codex' in saved && typeof saved.codex === 'string' ? saved.codex : '',
     };
     const enabled = () => local.changes !== 'never';
     const save = () => app.saveLocalStorage(key, local);

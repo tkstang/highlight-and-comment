@@ -106,42 +106,56 @@ function refusal(agent: Agent, diagnostic: string): Outcome {
   return failed(`The ${agent} command could not answer. Try again.`);
 }
 
+const isObject = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value);
+
 function answer(agent: Agent, stdout: string, allow: boolean): Outcome {
   try {
-    let result;
+    let result: unknown;
     if (agent === 'claude') {
       // A startup message can come before the JSON.
-      const last = JSON.parse(stdout.trim().split('\n').at(-1) ?? '');
+      const last: unknown = JSON.parse(stdout.trim().split('\n').at(-1) ?? '');
+      if (!isObject(last)) return failed(unreadable);
       if (last.is_error) return refusal(agent, stdout);
       result = last.structured_output;
     } else {
-      let message;
+      let message: unknown;
       for (const line of stdout.trim().split('\n')) {
         if (!line.trim()) continue;
-        const event = JSON.parse(line);
+        const event: unknown = JSON.parse(line);
+        if (!isObject(event)) continue;
         // An `error` alone may be a connection that it found again.
         if (event.type === 'turn.failed') return refusal(agent, line);
         if (
           event.type === 'item.completed' &&
-          event.item?.type === 'agent_message'
+          isObject(event.item) &&
+          event.item.type === 'agent_message'
         )
           message = event.item.text;
       }
+      if (typeof message !== 'string') return failed(unreadable);
       result = JSON.parse(message);
     }
     if (
-      typeof result?.answer !== 'string' ||
+      !isObject(result) ||
+      typeof result.answer !== 'string' ||
       !result.answer.trim() ||
       !Array.isArray(result.edits)
     )
       return failed(unreadable);
     const changes: Change[] = [];
-    if (allow)
-      for (const edit of result.edits) {
-        if (typeof edit?.old !== 'string' || typeof edit.new !== 'string')
+    if (allow) {
+      const edits: unknown[] = result.edits;
+      for (const edit of edits) {
+        if (
+          !isObject(edit) ||
+          typeof edit.old !== 'string' ||
+          typeof edit.new !== 'string'
+        )
           return failed(unreadable);
         changes.push({ old: edit.old, new: edit.new });
       }
+    }
     return {
       sent: true,
       answer: {
@@ -205,14 +219,14 @@ export async function run(
         }
       };
       const abort = () => stop('Stopped.');
-      const timer = setTimeout(
+      const timer = window.setTimeout(
         () => stop('No answer after ten minutes.'),
         600_000,
       );
       signal?.addEventListener('abort', abort);
       child.once('error', reject);
       child.once('close', (code) => {
-        clearTimeout(timer);
+        window.clearTimeout(timer);
         signal?.removeEventListener('abort', abort);
         if (stopped) resolve(failed(stopped));
         else if (code !== 0) resolve(refusal(agent, stderr + stdout));

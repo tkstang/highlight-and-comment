@@ -5,7 +5,7 @@ import { decodeHTMLStrict } from 'entities';
 export type Part =
   | string
   | {
-      tag: (typeof TAGS)[number];
+      tag: Tag;
       parts: Part[];
       /** An address, or with `isNote` the name of a note. */
       href?: string;
@@ -13,24 +13,23 @@ export type Part =
       start?: number;
     };
 
-const TAGS = [
-  'p',
-  'h4',
-  'ul',
-  'ol',
-  'li',
-  'blockquote',
-  'pre',
-  'code',
-  'strong',
-  'em',
-  'del',
-  'a',
-  'br',
-  'hr',
-] as const;
+type Tag =
+  | 'p'
+  | 'h4'
+  | 'ul'
+  | 'ol'
+  | 'li'
+  | 'blockquote'
+  | 'pre'
+  | 'code'
+  | 'strong'
+  | 'em'
+  | 'del'
+  | 'a'
+  | 'br'
+  | 'hr';
 
-const BLOCKS: Record<string, (typeof TAGS)[number]> = {
+const BLOCKS: Record<string, Tag> = {
   Paragraph: 'p',
   BulletList: 'ul',
   OrderedList: 'ol',

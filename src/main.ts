@@ -44,7 +44,9 @@ export default class CommentsPlugin extends Plugin {
   });
 
   override async onload(): Promise<void> {
-    this.settings = { ...this.settings, ...(await this.loadData()) };
+    const saved: unknown = await this.loadData();
+    if (saved && typeof saved === 'object')
+      this.settings = { ...this.settings, ...saved };
     this.addChild(this.shell);
     this.registerDomEvent(window, 'beforeunload', () =>
       this.shell.comments.stop(),

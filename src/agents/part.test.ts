@@ -34,13 +34,17 @@ vi.mock('obsidian', () => ({
 }));
 
 let dir: string;
-afterEach(() => rmSync(dir, { recursive: true, force: true }));
+afterEach(() => {
+  vi.unstubAllGlobals();
+  rmSync(dir, { recursive: true, force: true });
+});
 
 function installed(
   changes?: string,
   folder = mkdtempSync(path.join(tmpdir(), 'comment-')),
   vault = {},
 ) {
+  vi.stubGlobal('window', globalThis);
   dir = folder;
   const claude = path.join(dir, 'tool');
   writeFileSync(

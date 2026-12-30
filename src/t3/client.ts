@@ -339,14 +339,14 @@ export class T3 {
     });
     // Whatever comes first ends it, and the page is gone from then on.
     const finish = (settle: () => void) => {
-      clearTimeout(timer);
+      window.clearTimeout(timer);
       this.#abort = null;
       server.close();
       // The last page gets a moment to arrive; nothing else may linger.
-      setTimeout(() => server.closeAllConnections(), 500).unref?.();
+      window.setTimeout(() => server.closeAllConnections(), 500);
       settle();
     };
-    const timer = setTimeout(
+    const timer = window.setTimeout(
       () => finish(() => reject(new T3Error('The sign-in took too long.'))),
       timeout,
     );
