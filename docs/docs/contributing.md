@@ -91,6 +91,6 @@ pnpm build
 
 Edit Markdown in `docs/docs/`. Give each page a title, a
 description and one main heading. Add its relative `.md` link under
-**Contents** in `docs/index.md`. The navigation command updates
-`docs/meta.json`. The build checks navigation, regenerates
+**Contents** in `docs/docs/index.md`. The navigation command updates
+`docs/docs/meta.json`. The build checks navigation, regenerates
 `docs/index.md` and writes the static site to `docs/out/`.
