@@ -14,7 +14,7 @@ in. HTML pages open without running their scripts.
 
 Watch Nora plan a wedding in Obsidian (88 seconds, silent).
 
-FILM_URL
+https://github.com/user-attachments/assets/4009ef7f-61ea-4666-8d05-aa4a48711cb7
 
 ## Install
 
