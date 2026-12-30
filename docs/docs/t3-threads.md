@@ -41,6 +41,8 @@ Pick the thread and check its name below the box. Review [what T3 receives](your
 Press Enter or click the arrow to send. T3 queues the message so the thread
 can finish what it's doing.
 
+![Nora sends a comment to her T3 thread Wedding plans. The agent answers in T3 Code, and the family photos move to before the ceremony.](images/send-to-t3-thread.gif)
+
 ## Send several comments together
 
 For each comment, choose **Collect** or press Shift+Cmd+Enter. The comment

@@ -23,7 +23,8 @@ on a chart.
 
 The plugin was tried on a Mac in a test vault with Obsidian 1.15.1, Claude
 Code 2.1.355 and a thread in T3 Code 0.1.19 (Nightly) on the same Mac.
-Codex 0.180.0 was tried with an earlier build.
+On December 30, 2026, Codex 0.180.0 replied with a suggested edit that we
+accepted.
 
 Windows and Linux are untested. The plugin disables Claude and Codex on
 Windows. It doesn't load on phones or tablets.
