@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
 import type { IncomingMessage, Server, ServerResponse } from 'node:http';
 
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { Receiver } from '#core/destination.ts';
 
@@ -155,6 +155,7 @@ let secret: string | null = null;
 const client = { id: 'test-comments', name: 'Test Comments' };
 let t3: T3;
 beforeEach(async () => {
+  vi.stubGlobal('window', globalThis);
   ({ server, state } = fakeT3());
   await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));
   const at = server.address();
@@ -172,6 +173,7 @@ beforeEach(async () => {
   });
 });
 afterEach(() => {
+  vi.unstubAllGlobals();
   server.closeAllConnections();
   server.close();
 });

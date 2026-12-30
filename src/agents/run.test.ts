@@ -15,9 +15,11 @@ import { run } from './run.ts';
 
 let dir: string;
 beforeEach(() => {
+  vi.stubGlobal('window', globalThis);
   dir = realpathSync(mkdtempSync(path.join(tmpdir(), 'question-')));
 });
 afterEach(() => {
+  vi.unstubAllGlobals();
   vi.useRealTimers();
   vi.unstubAllEnvs();
   rmSync(dir, { recursive: true });

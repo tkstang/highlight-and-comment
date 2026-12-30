@@ -123,7 +123,6 @@ function answer(agent: Agent, stdout: string, allow: boolean): Outcome {
       for (const line of stdout.trim().split('\n')) {
         if (!line.trim()) continue;
         const event: unknown = JSON.parse(line);
-        if (event === null) return failed(unreadable);
         if (!isObject(event)) continue;
         // An `error` alone may be a connection that it found again.
         if (event.type === 'turn.failed') return refusal(agent, line);
@@ -220,16 +219,14 @@ export async function run(
         }
       };
       const abort = () => stop('Stopped.');
-      const timers =
-        typeof window === 'undefined' ? { setTimeout, clearTimeout } : window;
-      const timer = timers.setTimeout(
+      const timer = window.setTimeout(
         () => stop('No answer after ten minutes.'),
         600_000,
       );
       signal?.addEventListener('abort', abort);
       child.once('error', reject);
       child.once('close', (code) => {
-        timers.clearTimeout(timer);
+        window.clearTimeout(timer);
         signal?.removeEventListener('abort', abort);
         if (stopped) resolve(failed(stopped));
         else if (code !== 0) resolve(refusal(agent, stderr + stdout));
