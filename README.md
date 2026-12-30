@@ -37,8 +37,8 @@ Select a sentence and choose **Comment**. Type a question, check that the box
 says **Only kept here** and press Enter. Click the speech bubble on the left
 to find it again.
 
-With Claude Code set up, type `@claude` in a comment to ask about another
-note in your vault.
+With Claude Code set up, type `@claude` in a comment. Claude can look things
+up in your other notes and suggest a change.
 
 ![Nora asks Claude to check the guest list. It suggests 48 slices of cake instead of 40, and she clicks Make this change.](docs/docs/images/ask-claude.gif)
 
