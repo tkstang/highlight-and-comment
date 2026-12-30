@@ -1,5 +1,4 @@
-import { Setting } from 'obsidian';
-import type { Plugin } from 'obsidian';
+import type { Plugin, SettingDefinitionRender } from 'obsidian';
 
 import type { Receiver } from '#core/destination.ts';
 import { notify, report } from '#core/ui.ts';
@@ -98,8 +97,7 @@ export class T3Part {
     this.#changed();
   }
 
-  showSettings(container: HTMLElement, redraw: () => void): void {
-    new Setting(container).setName('T3 Code').setHeading();
+  settingDefinitions(redraw: () => void): SettingDefinitionRender[] {
     const { signedIn, hasExpired } = this.client;
     const until = signedIn?.until.toLocaleDateString(undefined, {
       month: 'long',
@@ -110,33 +108,45 @@ export class T3Part {
       : hasExpired
         ? ['Your sign-in has expired', 'Sign in again']
         : ['Not signed in', 'Sign in'];
-    new Setting(container)
-      .setName(state)
-      .setDesc(
-        signedIn
+    return [
+      {
+        name: 'T3 Code',
+        render: (setting) => {
+          setting.setHeading();
+        },
+      },
+      {
+        name: state,
+        desc: signedIn
           ? 'Type @t3 in a comment to send it to a thread on any linked Mac.'
           : 'Opens a page of T3 in your browser, where you approve it. Choose Full access there to reach threads that run with full access.',
-      )
-      .addButton((button) => {
-        button.setButtonText(action).onClick(async () => {
-          button.setDisabled(true);
-          try {
-            await (signedIn ? this.signOut() : this.signIn());
-          } catch (error) {
-            report(error);
-          }
-          redraw();
-        });
-        if (!signedIn) button.setCta();
-      });
-    new Setting(container)
-      .setName('Address of T3')
-      .setDesc('T3 on this Mac. It reaches the linked Macs by itself.')
-      .addText((text) =>
-        text.setValue(this.#settings().t3).onChange((value) => {
-          this.#settings().t3 = value.trim();
-          this.#save();
-        }),
-      );
+        render: (setting) => {
+          setting.addButton((button) => {
+            button.setButtonText(action).onClick(async () => {
+              button.setDisabled(true);
+              try {
+                await (signedIn ? this.signOut() : this.signIn());
+              } catch (error) {
+                report(error);
+              }
+              redraw();
+            });
+            if (!signedIn) button.setCta();
+          });
+        },
+      },
+      {
+        name: 'Address of T3',
+        desc: 'T3 on this Mac. It reaches the linked Macs by itself.',
+        render: (setting) => {
+          setting.addText((text) =>
+            text.setValue(this.#settings().t3).onChange((value) => {
+              this.#settings().t3 = value.trim();
+              this.#save();
+            }),
+          );
+        },
+      },
+    ];
   }
 }

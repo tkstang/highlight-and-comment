@@ -132,14 +132,23 @@ export class Page extends Component {
     });
     this.#frame = frame;
     const win = this.#parent.ownerDocument.defaultView ?? window;
-    this.registerDomEvent(win, 'message', ({ data, ports, source }) => {
-      const [port] = ports;
-      const isOurs = source === frame.contentWindow?.[0] && data?.key === key;
-      if (!isOurs || this.#port || !port) return;
-      this.#port = port;
-      port.addEventListener('message', (event) => this.#hear(event.data));
-      port.start();
-    });
+    this.registerDomEvent(
+      win,
+      'message',
+      ({ data, ports, source }: MessageEvent<unknown>) => {
+        const [port] = ports;
+        const isOurs =
+          source === frame.contentWindow?.[0] &&
+          typeof data === 'object' &&
+          data !== null &&
+          'key' in data &&
+          data.key === key;
+        if (!isOurs || this.#port || !port) return;
+        this.#port = port;
+        port.addEventListener('message', (event) => this.#hear(event.data));
+        port.start();
+      },
+    );
     this.register(() => {
       this.#port?.close();
       frame.remove();

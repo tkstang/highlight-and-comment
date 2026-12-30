@@ -2,8 +2,8 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { FileSystemAdapter } from 'obsidian';
-import type { Plugin } from 'obsidian';
+import { FileSystemAdapter, Setting } from 'obsidian';
+import type { Plugin, SettingGroup } from 'obsidian';
 import { afterEach, expect, it, vi } from 'vitest';
 
 import type { Item } from '#core/destination.ts';
@@ -17,8 +17,6 @@ vi.mock('obsidian', () => ({
   FileSystemAdapter: vi.fn(),
   MarkdownView: vi.fn(),
   Setting: class {
-    setName = () => this;
-    setDesc = () => this;
     setHeading = () => this;
     addText = () => this;
     addDropdown(build: (list: object) => void) {
@@ -181,7 +179,8 @@ it.each([
         text = change(text);
       },
     });
-    agents.showSettings({} as HTMLElement);
+    for (const definition of agents.settingDefinitions)
+      definition.render(new Setting({} as HTMLElement), {} as SettingGroup);
     const [destination] = agents.destinations;
     const thread = { anchor: null } as Thread;
     const changes = [{ old: 'red', new: 'blue' }];

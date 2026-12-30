@@ -1,8 +1,8 @@
 import { statSync } from 'node:fs';
 import path from 'node:path';
 
-import { FileSystemAdapter, Setting } from 'obsidian';
-import type { Plugin } from 'obsidian';
+import { FileSystemAdapter } from 'obsidian';
+import type { Plugin, SettingDefinitionRender } from 'obsidian';
 
 import { locate } from '#core/command.ts';
 import type { Destination, Item } from '#core/destination.ts';
@@ -47,15 +47,21 @@ function prompt(item: Item) {
 /** The command paths and permission belong to this Mac and vault. */
 export class Agents {
   readonly destinations: Destination[];
-  readonly showSettings: (container: HTMLElement) => void;
+  readonly settingDefinitions: SettingDefinitionRender[];
 
   constructor({ app, manifest }: Plugin) {
     const key = `${manifest.id}-agents`;
-    const saved = app.loadLocalStorage(key);
+    const stored: unknown = app.loadLocalStorage(key);
+    const saved = stored && typeof stored === 'object' ? stored : {};
+    const permission = 'changes' in saved ? saved.changes : undefined;
     const local = {
-      changes: CHOICES.find((one) => one === saved?.changes) ?? 'ask',
-      claude: typeof saved?.claude === 'string' ? saved.claude : '',
-      codex: typeof saved?.codex === 'string' ? saved.codex : '',
+      changes: CHOICES.find((one) => one === permission) ?? 'ask',
+      claude:
+        'claude' in saved && typeof saved.claude === 'string'
+          ? saved.claude
+          : '',
+      codex:
+        'codex' in saved && typeof saved.codex === 'string' ? saved.codex : '',
     };
     const enabled = () => local.changes !== 'never';
     const save = () => app.saveLocalStorage(key, local);
@@ -136,43 +142,46 @@ export class Agents {
       };
     };
     this.destinations = [destination('claude'), destination('codex')];
-    this.showSettings = (container) => {
-      new Setting(container)
-        .setName('Claude and Codex')
-        .setDesc(
-          'Type @claude or @codex in a comment to ask. Your question and what the agent reads in your vault go to Anthropic or OpenAI.',
-        )
-        .setHeading();
-      new Setting(container)
-        .setName('Agents may change notes')
-        .setDesc(
-          'They can propose changes to the note you ask about. You see each one below the answer, and can undo it once it is made.',
-        )
-        .addDropdown((list) =>
-          list
-            .addOptions({
-              never: 'No, answer only',
-              ask: 'Ask me first',
-              now: 'Yes, at once',
-            } satisfies Record<Choice, string>)
-            .setValue(local.changes)
-            .onChange((value) => {
-              local.changes = value as Choice;
-              save();
-            }),
-        );
-      for (const id of ['claude', 'codex'] as const)
-        new Setting(container)
-          .setName(`The ${id} command`)
-          .setDesc(
-            `Give the full path if @${id} is not offered, or to use another command.`,
-          )
-          .addText((text) =>
+    this.settingDefinitions = [
+      {
+        name: 'Claude and Codex',
+        desc: 'Type @claude or @codex in a comment to ask. Your question and what the agent reads in your vault go to Anthropic or OpenAI.',
+        render: (setting) => {
+          setting.setHeading();
+        },
+      },
+      {
+        name: 'Agents may change notes',
+        desc: 'They can propose changes to the note you ask about. You see each one below the answer, and can undo it once it is made.',
+        render: (setting) => {
+          setting.addDropdown((list) =>
+            list
+              .addOptions({
+                never: 'No, answer only',
+                ask: 'Ask me first',
+                now: 'Yes, at once',
+              } satisfies Record<Choice, string>)
+              .setValue(local.changes)
+              .onChange((value) => {
+                local.changes = value as Choice;
+                save();
+              }),
+          );
+        },
+      },
+    ];
+    for (const id of ['claude', 'codex'] as const)
+      this.settingDefinitions.push({
+        name: `The ${id} command`,
+        desc: `Give the full path if @${id} is not offered, or to use another command.`,
+        render: (setting) => {
+          setting.addText((text) =>
             text.setValue(local[id]).onChange((value) => {
               local[id] = value.trim();
               save();
             }),
           );
-    };
+        },
+      });
   }
 }

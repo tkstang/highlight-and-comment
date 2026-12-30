@@ -1,6 +1,6 @@
 {
   "name": "highlight-and-comment",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Comment on notes and HTML pages, highlight text and suggest edits. Keep comments in your vault, or send them to Claude, Codex or a T3 Code thread.",
   "license": "MIT",

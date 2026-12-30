@@ -338,15 +338,21 @@ export class T3 {
         );
     });
     // Whatever comes first ends it, and the page is gone from then on.
+    const timers =
+      typeof window === 'undefined' ? { setTimeout, clearTimeout } : window;
     const finish = (settle: () => void) => {
-      clearTimeout(timer);
+      timers.clearTimeout(timer);
       this.#abort = null;
       server.close();
       // The last page gets a moment to arrive; nothing else may linger.
-      setTimeout(() => server.closeAllConnections(), 500).unref?.();
+      const cleanup = timers.setTimeout(
+        () => server.closeAllConnections(),
+        500,
+      );
+      if (typeof cleanup !== 'number') cleanup.unref?.();
       settle();
     };
-    const timer = setTimeout(
+    const timer = timers.setTimeout(
       () => finish(() => reject(new T3Error('The sign-in took too long.'))),
       timeout,
     );

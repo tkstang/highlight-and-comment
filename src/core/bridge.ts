@@ -169,7 +169,7 @@ export function bridge(
   };
   let timer = 0;
   document.addEventListener('selectionchange', () => {
-    clearTimeout(timer);
+    window.clearTimeout(timer);
     timer = window.setTimeout(tellSelection, 120);
   });
 
@@ -253,7 +253,7 @@ export function bridge(
   on('scroll', () => {
     if (ticking) return;
     ticking = true;
-    requestAnimationFrame(() => {
+    window.requestAnimationFrame(() => {
       ticking = false;
       send('scrolled', { to: Math.round(scrollY) });
     });

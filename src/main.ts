@@ -1,4 +1,5 @@
-import { Plugin, PluginSettingTab, Setting } from 'obsidian';
+import { Plugin, PluginSettingTab } from 'obsidian';
+import type { SettingDefinitionItem } from 'obsidian';
 
 import { Agents } from '#agents/part.ts';
 import { aboutNote } from '#core/destination.ts';
@@ -44,7 +45,9 @@ export default class CommentsPlugin extends Plugin {
   });
 
   override async onload(): Promise<void> {
-    this.settings = { ...this.settings, ...(await this.loadData()) };
+    const saved: unknown = await this.loadData();
+    if (saved && typeof saved === 'object')
+      this.settings = { ...this.settings, ...saved };
     this.addChild(this.shell);
     this.registerDomEvent(window, 'beforeunload', () =>
       this.shell.comments.stop(),
@@ -70,20 +73,23 @@ class SettingsTab extends PluginSettingTab {
     this.#plugin = plugin;
   }
 
-  override display(): void {
-    const { containerEl } = this;
+  override getSettingDefinitions(): SettingDefinitionItem[] {
     const plugin = this.#plugin;
-    containerEl.empty();
-    new Setting(containerEl)
-      .setName('Your name')
-      .setDesc('Shown on your comments and in what is sent.')
-      .addText((text) =>
-        text.setValue(plugin.settings.name).onChange((value) => {
-          plugin.settings.name = value.trim();
-          plugin.save();
-        }),
-      );
-    plugin.agents.showSettings(containerEl);
-    plugin.t3.showSettings(containerEl, () => this.display());
+    return [
+      {
+        name: 'Your name',
+        desc: 'Shown on your comments and in what is sent.',
+        render: (setting) => {
+          setting.addText((text) =>
+            text.setValue(plugin.settings.name).onChange((value) => {
+              plugin.settings.name = value.trim();
+              plugin.save();
+            }),
+          );
+        },
+      },
+      ...plugin.agents.settingDefinitions,
+      ...plugin.t3.settingDefinitions(() => this.update()),
+    ];
   }
 }

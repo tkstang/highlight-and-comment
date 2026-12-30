@@ -106,7 +106,7 @@ export function attachPicker(
   input.addEventListener('input', (event) => {
     // Letters still being put together start no mention of their own: the list
     // may have been opened with its button beside existing text.
-    if ((event as InputEvent).isComposing && !mention) return;
+    if (event.isComposing && !mention) return;
     const before = input.value.slice(0, input.selectionStart);
     const typed = TYPED.exec(before)?.[1];
     const to = before.length;

@@ -170,9 +170,11 @@ export class Composer {
       more.length === 0 && 'only keep it here private'.includes(first)
         ? [keep]
         : [];
-    return parts.some((part) => part instanceof Promise)
-      ? Promise.all(parts).then((rows) => [...rows.flat(), ...own])
-      : [...(parts as Row[][]).flat(), ...own];
+    if (parts.every((part) => Array.isArray(part)))
+      return [...parts.flat(), ...own];
+    return Promise.all(parts.map((part) => Promise.resolve(part))).then(
+      (rows) => [...rows.flat(), ...own],
+    );
   }
 
   /** In the field, keys that format a note format the comment instead. */
