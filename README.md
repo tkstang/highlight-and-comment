@@ -14,7 +14,7 @@ in. HTML pages open without running their scripts.
 
 Watch Nora plan a wedding in Obsidian (88 seconds, with music).
 
-FILM_URL
+https://github.com/user-attachments/assets/6dcdc6bc-89fc-4f77-98a2-ec5c93af7e42
 
 Music: ["Swing Party"](https://freemusicarchive.org/music/beat-mekanik/single/swing-party-1/)
 by JMHBM, licensed under
