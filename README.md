@@ -12,9 +12,13 @@ in. HTML pages open without running their scripts.
 
 ![Beside the highlighted sentence about the lemonade stand, Nora asks if the apple tree will give enough shade at two.](docs/docs/images/comment-beside-text.png)
 
-Watch Nora plan a wedding in Obsidian (88 seconds, silent).
+Watch Nora plan a wedding in Obsidian (88 seconds, with music).
 
-https://github.com/user-attachments/assets/f0be79d5-4a06-44be-9835-4c000da1e6c8
+https://github.com/user-attachments/assets/6dcdc6bc-89fc-4f77-98a2-ec5c93af7e42
+
+Music: ["Swing Party"](https://freemusicarchive.org/music/beat-mekanik/single/swing-party-1/)
+by JMHBM, licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), shortened.
 
 ## Install
 
